@@ -26,29 +26,6 @@ python3 -m http.server 8000
 
 Then open the printed local URL in your browser.
 
-## Deploy to Vercel
-
-**Option A — Vercel CLI**
-
-```bash
-npm i -g vercel   # if you don't already have it
-cd this-folder
-vercel            # follow the prompts
-vercel --prod     # promote to production
-```
-
-**Option B — Vercel dashboard**
-
-1. Go to https://vercel.com/new
-2. Choose "Import" and upload this folder (or push it to a GitHub repo
-   first and import the repo).
-3. Framework preset: choose **Other** (it's a static site, no build
-   command needed).
-4. Click **Deploy**.
-
-That's it — there's no environment variable or API key to configure,
-since TVmaze's API is public and called straight from the browser.
-
 ## Files
 
 ```
