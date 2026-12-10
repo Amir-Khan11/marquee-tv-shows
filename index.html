@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Marquee — browse and search TV shows</title>
+<meta name="description" content="Browse and search thousands of TV shows — ratings, networks, summaries and full episode guides, powered by the TVmaze API." />
+<meta name="theme-color" content="#10131a" />
+<meta name="color-scheme" content="dark" />
+
+<!-- Open Graph / social preview -->
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Marquee — browse and search TV shows" />
+<meta property="og:description" content="Browse and search thousands of TV shows, with ratings, summaries and episode guides." />
+<meta name="twitter:card" content="summary" />
+
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎬</text></svg>" />
+<link rel="canonical" href="/" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://api.tvmaze.com">
+<link rel="preconnect" href="https://static.tvmaze.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css" />
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="header-row">
+    <a href="#/" class="wordmark" data-home>Marquee</a>
+    <form class="search-form" id="search-form" role="search">
+      <input
+        type="search"
+        id="search-input"
+        placeholder="Search for a show, e.g. “Fringe”"
+        autocomplete="off"
+        aria-label="Search shows"
+      />
+      <button type="submit" aria-label="Search">Search</button>
+    </form>
+  </div>
+  <nav class="genre-row" id="genre-row" aria-label="Filter by genre">
+    <button class="genre-pill is-active" data-genre="">All genres</button>
+  </nav>
+</header>
+
+<main id="main">
+  <p id="results-count" class="results-count" hidden></p>
+  <div id="status" class="status" role="status" hidden></div>
+  <section id="grid" class="grid" aria-live="polite"></section>
+  <div class="load-more-wrap">
+    <button id="load-more" class="load-more">Show more shows</button>
+  </div>
+</main>
+
+<footer class="site-footer">
+  <p>Listings data from <a href="https://www.tvmaze.com" target="_blank" rel="noopener">TVmaze</a>. Not affiliated with any network or studio.</p>
+</footer>
+
+<div id="panel-overlay" class="panel-overlay" hidden></div>
+<aside id="panel" class="panel" aria-hidden="true" aria-label="Show details">
+  <button id="panel-close" class="panel-close" aria-label="Close">&times;</button>
+  <div id="panel-content" class="panel-content"></div>
+</aside>
+
+<script src="app.js"></script>
+</body>
+</html>
